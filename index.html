@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PANEL GAMING FF - by panxiterz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c2e 0%, #1a1a3e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Gaming Effect */
+        .bg-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 150, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 150, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 150, 255, 0.3) 0%, transparent 70%);
+            filter: blur(40px);
+            animation: glowMove 15s infinite alternate ease-in-out;
+        }
+
+        .glow:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            background: radial-gradient(circle, rgba(255, 0, 150, 0.3) 0%, transparent 70%);
+            animation-delay: 0s;
+        }
+
+        .glow:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .glow:nth-child(3) {
+            bottom: 10%;
+            left: 30%;
+            background: radial-gradient(circle, rgba(0, 255, 200, 0.3) 0%, transparent 70%);
+            animation-delay: 4s;
+        }
+
+        @keyframes glowMove {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, -100px) scale(1.2); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 3rem;
+            background: linear-gradient(to right, #00a6ff, #00ffaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #00a6ff, #00ffaa, transparent);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0e7ff;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* Panel Utama */
+        .panel-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .panel-card {
+            background: rgba(10, 15, 40, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 150, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #00a6ff, #00ffaa);
+        }
+
+        .panel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 150, 255, 0.4);
+            border-color: rgba(0, 255, 200, 0.5);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00a6ff, #0066ff);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+        }
+
+        .card-title h3 {
+            font-size: 1.5rem;
+            background: linear-gradient(to right, #00a6ff, #00ffaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .card-content {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #cce7ff;
+        }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .toggle-label {
+            font-size: 1.1rem;
+            color: #a0e7ff;
+            font-weight: 600;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 70px;
+            height: 34px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #222;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(to right, #0066ff, #00ccff);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(36px);
+        }
+
+        /* Admin Section */
+        .admin-section {
+            background: linear-gradient(135deg, rgba(10, 15, 40, 0.9), rgba(30, 15, 60, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 0, 150, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 0, 150, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ff00aa, #ff5500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 0, 150, 0.3);
+        }
+
+        .admin-subtitle {
+            font-size: 1.3rem;
+            color: #ffaaff;
+            margin-bottom: 20px;
+        }
+
+        .admin-contact {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 0, 150, 0.1);
+            border-radius: 50px;
+            padding: 15px 30px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 0, 150, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #ffaaff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .admin-contact:hover {
+            background: rgba(255, 0, 150, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 150, 0.4);
+        }
+
+        .admin-contact i {
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #66aaff;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0, 150, 255, 0.2);
+        }
+
+        .creator {
+            color: #00ffaa;
+            font-weight: bold;
+            margin-top: 5px;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .panel-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .admin-title {
+                font-size: 1.7rem;
+            }
+            
+            .admin-contact {
+                font-size: 1.2rem;
+                padding: 12px 25px;
+            }
+        }
+
+        /* Animasi untuk efek aktif */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 200, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 255, 200, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 200, 0); }
+        }
+
+        .active {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Gaming Effect -->
+    <div class="bg-effect">
+        <div class="grid-bg"></div>
+        <div class="glow"></div>
+        <div class="glow"></div>
+        <div class="glow"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="logo">PANEL GAMING FF</h1>
+            <p class="subtitle">by panxiterz - Tingkatkan Performa Gamingmu</p>
+        </header>
+
+        <div class="panel-container">
+            <!-- MOD PANEL -->
+            <div class="panel-card">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>MOD PANEL</h3>
+                </div>
+                <div class="card-content">
+                    <p>Akses penuh ke panel modifikasi dengan berbagai fitur eksklusif untuk meningkatkan pengalaman gaming Free Fire Anda.</p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>Unlock semua skin</li>
+                        <li>God mode tersedia</li>
+                        <li>Anti-ban protection</li>
+                    </ul>
+                </div>
+                <div class="toggle-container">
+                    <span class="toggle-label">AKTIFKAN</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="mod-panel">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- AIM LOCK -->
+            <div class="panel-card">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3>AIM LOCK</h3>
+                </div>
+                <div class="card-content">
+                    <p>Fitur pengunci target otomatis untuk meningkatkan akurasi tembakan. Sistem canggih dengan deteksi musuh real-time.</p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>Auto headshot 90%</li>
+                        <li>Deteksi jarak otomatis</li>
+                        <li>Priority target system</li>
+                    </ul>
+                </div>
+                <div class="toggle-container">
+                    <span class="toggle-label">AKTIFKAN</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="aim-lock">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- AIMNECK -->
+            <div class="panel-card">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>AIMNECK</h3>
+                </div>
+                <div class="card-content">
+                    <p>Mode tembakan khusus yang mengincar leher musuh untuk damage maksimal. Kombinasi antara headshot dan bodyshot.</p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>Neck shot priority</li>
+                        <li>Damage multiplier 2x</li>
+                        <li>Critical hit chance 75%</li>
+                    </ul>
+                </div>
+                <div class="toggle-container">
+                    <span class="toggle-label">AKTIFKAN</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="aimneck">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- XIT HS 50% -->
+            <div class="panel-card">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-skull"></i>
+                    </div>
+                    <h3>XIT HS 50%</h3>
+                </div>
+                <div class="card-content">
+                    <p>Teknologi eksklusif yang meningkatkan peluang headshot hingga 50% dengan sistem prediksi pergerakan musuh.</p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>Headshot rate +50%</li>
+                        <li>Movement prediction</li>
+                        <li>Low recoil enhancement</li>
+                    </ul>
+                </div>
+                <div class="toggle-container">
+                    <span class="toggle-label">AKTIFKAN</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="xit-hs">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- BYPAS -->
+            <div class="panel-card">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>BYPAS</h3>
+                </div>
+                <div class="card-content">
+                    <p>Sistem keamanan canggih untuk mem-bypass deteksi anti-cheat dan menjaga akun tetap aman dari banned.</p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>Anti-detection system</li>
+                        <li>IP masking</li>
+                        <li>Real-time encryption</li>
+                    </ul>
+                </div>
+                <div class="toggle-container">
+                    <span class="toggle-label">AKTIFKAN</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="bypas">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Section -->
+        <div class="admin-section">
+            <h2 class="admin-title">MAU LEBIH GACOR?</h2>
+            <p class="admin-subtitle">CINTAKU ADMIN</p>
+            <p style="color: #cce7ff; margin-bottom: 20px; font-size: 1.1rem;">Hubungi admin untuk info lebih lanjut, custom request, dan bantuan teknis</p>
+            <a href="https://wa.me/6285882337743" class="admin-contact" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                0858 8233 7743
+            </a>
+            <p style="color: #a0e7ff; margin-top: 20px; font-size: 0.9rem;">Respon cepat 24 jam - Support penuh untuk kenyamanan gaming Anda</p>
+        </div>
+
+        <footer>
+            <p>Panel Gaming FF - by panxiterz © 2023</p>
+            <p class="creator">Dibuat dengan ❤️ untuk komunitas gaming Indonesia</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Note: Panel ini hanya untuk tujuan edukasi. Gunakan dengan bijak.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Menambahkan efek toggle switch
+        document.querySelectorAll('.toggle-switch input').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const card = this.closest('.panel-card');
+                
+                if(this.checked) {
+                    card.classList.add('active');
+                    // Simpan status aktif ke localStorage
+                    localStorage.setItem(this.id, 'true');
+                } else {
+                    card.classList.remove('active');
+                    // Hapus status dari localStorage
+                    localStorage.removeItem(this.id);
+                }
+            });
+            
+            // Memuat status toggle dari localStorage
+            if(localStorage.getItem(toggle.id) === 'true') {
+                toggle.checked = true;
+                toggle.closest('.panel-card').classList.add('active');
+            }
+        });
+
+        // Efek hover untuk card
+        document.querySelectorAll('.panel-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if(!this.querySelector('input').checked) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Efek klik untuk admin contact
+        document.querySelector('.admin-contact').addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = 'pulse 2s infinite';
+            }, 10);
+        });
+    </script>
+</body>
+</html>
